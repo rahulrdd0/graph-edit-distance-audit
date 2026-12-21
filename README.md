@@ -1,5 +1,9 @@
 # When a graph changes but the edit distance stays zero
 
+[![Reproduce benchmark](https://github.com/rahulrdd0/graph-edit-distance-audit/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/rahulrdd0/graph-edit-distance-audit/actions/workflows/reproduce.yml)
+
+[Versioned benchmark release v0.1.0](https://github.com/rahulrdd0/graph-edit-distance-audit/releases/tag/v0.1.0)
+
 A payment graph may represent several accounts as one entity. A transfer between two of those accounts then becomes a self-loop. If a change detector treats zero graph edit distance as “nothing changed,” can it miss a new transfer?
 
 This repository checks the minimum graph edit cost and the operations that explain it. All inputs are synthetic. It contains three complementary suites, reproduced on NetworkX 3.7:
@@ -59,6 +63,8 @@ diff -u weighted_stress_results.csv observed_weighted.csv
 
 A clean diff reproduces the [recorded results](results.csv). The tests check the reference calculation and the recorded 3.7 behavior. To evaluate a different build, run `python audit.py` in that environment and compare the counts. A build that addresses all identified failures in a given suite should produce zero in its failure columns.
 
+GitHub Actions runs these checks on a hosted Linux runner with Python 3.12 and the pinned dependencies. A passing run confirms that the benchmark reproduces the stored baseline; it does **not** mean that the audited GED solver is correct or that a third party has reviewed the findings. [View workflow runs](https://github.com/rahulrdd0/graph-edit-distance-audit/actions/workflows/reproduce.yml).
+
 ## How the one-node audit works
 
 - Each graph has one node. Simple graphs have zero or one loop. Multigraphs have up to three loops. Labels are transfer, refund and reversal. The generator includes repeated labels and enumerates each multiset once.
@@ -69,5 +75,16 @@ A clean diff reproduces the [recorded results](results.csv). The tests check the
 ## Reuse and independent reproduction
 
 The benchmark code is licensed under [BSD 3-Clause](LICENSE). If you run the tests on another build, or find a discrepancy in the independent reference, please report the versions and a minimal example in [Issues](https://github.com/rahulrdd0/graph-edit-distance-audit/issues). No confidential or production data is needed.
+
+To share an independent reproduction, open an issue with the following details:
+
+- Benchmark release or commit SHA and NetworkX, Python, NumPy and SciPy versions.
+- Operating system and command(s) used.
+- Which suite(s) ran, whether the CSV comparisons matched, and any relevant differing rows or minimal examples.
+- Any limitations or modifications to the cost or endpoint convention.
+
+Reports of matching results and discrepancies are both welcome. Please omit private or production data.
+
+For a stable software citation, refer to *Graph Edit Distance Audit*, version 0.1.0 (2026), maintained at [rahulrdd0/graph-edit-distance-audit](https://github.com/rahulrdd0/graph-edit-distance-audit/releases/tag/v0.1.0), commit `72c13b6bdfd264f93b4a5aca09057d26d9e2005b`. Cite the exact version or commit you used.
 
 **AI assistance** — OpenAI Codex helped develop the examples, implementation, tests and documentation, and ran the benchmark.
