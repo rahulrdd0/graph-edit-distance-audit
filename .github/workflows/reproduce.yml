@@ -1,0 +1,42 @@
+name: Reproduce benchmark
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Record environment
+        run: |
+          python --version
+          python -c "import networkx, numpy, scipy; print('NetworkX', networkx.__version__, 'NumPy', numpy.__version__, 'SciPy', scipy.__version__)"
+      - name: Check reference implementations and recorded behavior
+        run: python -m unittest -v
+      - name: Reproduce all three benchmark tables
+        run: |
+          python audit.py > /tmp/observed.csv
+          python small_graph_oracle.py > /tmp/observed_small.csv
+          python weighted_stress.py > /tmp/observed_weighted.csv
+          diff -u results.csv /tmp/observed.csv
+          diff -u small_graph_results.csv /tmp/observed_small.csv
+          diff -u weighted_stress_results.csv /tmp/observed_weighted.csv
+          echo "All three recorded CSVs reproduced exactly."
