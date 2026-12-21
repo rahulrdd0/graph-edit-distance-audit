@@ -1,0 +1,5 @@
+graph,cases,wrong_distance,false_zero,invalid_path
+Graph,154,36,1,50
+DiGraph,154,49,3,61
+MultiGraph,154,50,2,61
+MultiDiGraph,162,78,4,90
