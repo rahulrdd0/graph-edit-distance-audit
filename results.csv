@@ -1,0 +1,17 @@
+graph,rooted,costs,cases,wrong_distance,false_zero,invalid_path
+Graph,0,unit,16,6,6,9
+Graph,0,weighted,16,6,6,9
+Graph,1,unit,16,12,12,15
+Graph,1,weighted,16,12,12,15
+DiGraph,0,unit,16,6,6,9
+DiGraph,0,weighted,16,6,6,9
+DiGraph,1,unit,16,12,12,15
+DiGraph,1,weighted,16,12,12,15
+MultiGraph,0,unit,400,342,342,361
+MultiGraph,0,weighted,400,342,342,361
+MultiGraph,1,unit,400,380,380,399
+MultiGraph,1,weighted,400,380,380,399
+MultiDiGraph,0,unit,400,342,342,361
+MultiDiGraph,0,weighted,400,342,342,361
+MultiDiGraph,1,unit,400,380,380,399
+MultiDiGraph,1,weighted,400,380,380,399
